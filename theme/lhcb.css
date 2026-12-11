@@ -1,0 +1,95 @@
+/* @theme lhcb */
+/*
+ * LHCb-blue variant of the `talks` theme. Use it with `theme: lhcb` in a deck's front matter.
+ * Same slide classes as `talks` (title, section, invert); only colours and decoration change.
+ *
+ * Logos: the deck needs assets/lhcb-logo.png and assets/cern-logo.png.
+ *   - Every content slide shows them small in the top-right corner (from this CSS).
+ *   - Title slide: put this right after the title slide's directives, for the large version
+ *     <div class="logos"><img src="assets/lhcb-logo.png" alt="LHCb"><img src="assets/cern-logo.png" alt="CERN"></div>
+ *   - To hide the corner logos on one slide: <!-- _class: nologo -->
+ */
+
+@import 'talks';
+
+:root {
+  --lhcb-blue: #2154ad;   /* lower half of the LHCb logo */
+  --lhcb-navy: #0a2a66;
+  --lhcb-deep: #061a44;
+  --lhcb-sky:  #d6f2fd;   /* upper half of the LHCb logo */
+
+  --bg: #f7f9fd;
+  --fg: #12213f;
+  --muted: #5a6a88;
+  --accent: var(--lhcb-blue);
+  --accent-2: var(--lhcb-blue);
+  --code-bg: #e7eef9;
+  --rule: #d5deee;
+}
+
+/* Thin LHCb band across the top of every content slide */
+section::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 10px;
+  background: linear-gradient(90deg, var(--lhcb-navy) 0%, var(--lhcb-blue) 55%, var(--lhcb-sky) 100%);
+}
+
+/* Small LHCb + CERN logos in the top-right corner of every content slide.
+ * Title and section slides set their own `background`, which replaces these. */
+section {
+  background-image: url('assets/lhcb-logo.png'), url('assets/cern-logo.png');
+  background-repeat: no-repeat, no-repeat;
+  background-size: auto 62px, auto 84px;
+  background-position: right 124px top 36px, right 28px top 25px;
+}
+section.nologo { background-image: none; }
+/* Keep slide titles clear of the corner logos */
+section h2 { max-width: 960px; }
+section.nologo h2, section.title h2, section.section h2 { max-width: none; }
+
+h1, h2 { color: var(--lhcb-navy); }
+h2 { border-bottom-color: var(--lhcb-blue); }
+strong { color: var(--lhcb-blue); font-weight: 700; }
+th { color: var(--lhcb-blue); }
+thead th { border-bottom: 2px solid var(--lhcb-blue); }
+blockquote { border-left-color: var(--lhcb-blue); }
+
+/* --- Title slide: deep LHCb blue ---------------------------------------- */
+section.title {
+  --fg: #f3f6fc;
+  --muted: #b9c8e6;
+  color: var(--fg);
+  background:
+    radial-gradient(900px 520px at 85% 0%, rgba(0, 150, 255, 0.35), transparent 70%),
+    radial-gradient(800px 480px at 0% 100%, rgba(30, 110, 230, 0.45), transparent 70%),
+    linear-gradient(160deg, var(--lhcb-navy) 0%, var(--lhcb-deep) 100%);
+}
+section.title::before { display: none; }
+section.title h1 { color: #fff; }
+section.title h2 { color: var(--muted); }
+section.title strong { color: var(--lhcb-sky); }
+section.title p:last-of-type { color: var(--lhcb-sky); }
+
+/* Extra space at the top so the title sits well clear of the logos */
+section.title { padding-top: 190px; }
+
+.logos {
+  position: absolute;
+  top: 40px; right: 64px;
+  display: flex; align-items: center; gap: 32px;
+}
+.logos img { height: 112px; width: auto; }
+/* The CERN logo is drawn in blue lines; show it in white on the dark title slide */
+section.title .logos img[alt="CERN"] { height: 150px; filter: brightness(0) invert(1); }
+section.title .logos img[alt="LHCb"] { border-radius: 6px; }
+
+/* --- Section divider: LHCb blue with a sky band -------------------------- */
+section.section {
+  background:
+    linear-gradient(180deg, transparent 0 82%, rgba(214, 242, 253, 0.12) 82% 100%),
+    linear-gradient(160deg, var(--lhcb-blue) 0%, var(--lhcb-navy) 100%);
+}
+section.section::before { display: none; }
+section.section h1, section.section h2 { color: #fff; }
